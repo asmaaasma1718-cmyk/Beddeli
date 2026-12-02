@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بدلي - منصة المقايضة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🔄 بدلي</h1>
+    <nav>
+      <button data-view="browse" class="active">تصفح</button>
+      <button data-view="add" class="auth-only">أضف منتجاً</button>
+      <button data-view="offers" class="auth-only">عروضي</button>
+      <button id="authBtn">دخول</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- تصفح -->
+    <section id="view-browse">
+      <div class="filters">
+        <input id="q" placeholder="ابحث عن منتج...">
+        <select id="filterWilaya"><option value="">كل الولايات</option></select>
+      </div>
+      <div id="items" class="grid"></div>
+    </section>
+
+    <!-- إضافة منتج -->
+    <section id="view-add" hidden>
+      <form id="addForm">
+        <h2>أضف منتجاً للمقايضة</h2>
+        <input name="title" placeholder="اسم المنتج" required maxlength="80">
+        <textarea name="description" placeholder="وصف المنتج وحالته" maxlength="500"></textarea>
+        <select name="category" required>
+          <option value="">الفئة</option>
+          <option>إلكترونيات</option><option>ملابس</option><option>أثاث</option>
+          <option>كتب</option><option>ألعاب</option><option>رياضة</option><option>أخرى</option>
+        </select>
+        <select name="wilaya" id="addWilaya" required><option value="">الولاية</option></select>
+        <input name="wants" placeholder="ماذا تريد مقابله؟ (اتركه فارغاً = مفتوح للعروض)" maxlength="120">
+        <label>صورة المنتج <input type="file" name="image" accept="image/*"></label>
+        <button type="submit">نشر</button>
+        <p id="addMsg" class="msg"></p>
+      </form>
+    </section>
+
+    <!-- العروض -->
+    <section id="view-offers" hidden>
+      <h2>العروض الواردة والصادرة</h2>
+      <div id="offersList"></div>
+    </section>
+  </main>
+
+  <!-- نافذة الدخول -->
+  <dialog id="authDialog">
+    <form id="authForm" method="dialog">
+      <h2 id="authTitle">تسجيل الدخول</h2>
+      <input name="email" type="email" placeholder="البريد الإلكتروني" required>
+      <input name="password" type="password" placeholder="كلمة السر (6 أحرف على الأقل)" required minlength="6">
+      <div id="signupFields" hidden>
+        <input name="full_name" placeholder="الاسم">
+        <select name="wilaya" id="signupWilaya"><option value="">الولاية</option></select>
+        <input name="phone" placeholder="رقم الهاتف (يظهر فقط بعد قبول المقايضة)">
+      </div>
+      <button type="submit">متابعة</button>
+      <button type="button" id="toggleAuth" class="link">ليس لدي حساب</button>
+      <button type="button" id="closeAuth" class="link">إغلاق</button>
+      <p id="authMsg" class="msg"></p>
+    </form>
+  </dialog>
+
+  <!-- نافذة تقديم عرض -->
+  <dialog id="offerDialog">
+    <form id="offerForm" method="dialog">
+      <h2>قدّم عرض مقايضة</h2>
+      <select name="offered_item_id" id="myItemsSelect"><option value="">بدون منتج (رسالة فقط)</option></select>
+      <textarea name="message" placeholder="رسالتك لصاحب المنتج" maxlength="300"></textarea>
+      <button type="submit">إرسال العرض</button>
+      <button type="button" id="closeOffer" class="link">إلغاء</button>
+      <p id="offerMsg" class="msg"></p>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
